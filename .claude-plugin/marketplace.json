@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Local-first project intelligence and persistent memory for coding agents",
-    "version": "2.0.0"
+    "version": "2.0.1"
   },
   "plugins": [
     {
       "name": "projectmind",
       "source": ".",
       "description": "ProjectMind local memory, code indexing, and MCP integration",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "mcpServers": {
         "projectmind": {
           "command": "npx",

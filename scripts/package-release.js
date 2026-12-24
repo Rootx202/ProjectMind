@@ -191,7 +191,7 @@ function main() {
   const indexJson = {
     engineVersion: VERSION,
     publishedAt: PUBLISHED_AT,
-    changelog: 'ProjectMind v2.0.0: native plugin release, unified npm package, npx MCP entry point, offline AST/WASM indexing, and loopback dashboard.',
+    changelog: `ProjectMind v${VERSION}: canonical skill bundle sync, OpenCode V2 mcp.servers compatibility, and adapter fixes.`,
     plugins,
     checksums
   };

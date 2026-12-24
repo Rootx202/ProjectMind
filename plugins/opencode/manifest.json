@@ -2,7 +2,7 @@
   "$schema": "../manifest.schema.json",
   "id": "opencode",
   "name": "ProjectMind for OpenCode (anomalyco / opencode.ai)",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Universal local-first project intelligence, opencode.json local MCP server, and AGENTS.md rules for OpenCode.",
   "publisher": {
     "name": "Rootx202 (ProjectMind)",
@@ -63,6 +63,6 @@
   "removalInstructions": "Run `projectmind plugin uninstall opencode` to cleanly remove integration while preserving project knowledge.",
   "integrity": {
     "algorithm": "sha256",
-    "hash": "767658cbe55617c36046b3df15b8b29d3addce739714dfdb264d62db4d625787"
+    "hash": "052fb5497d23dc32418860015c90cd3be07947c82fb23f2c211e31833ec10706"
   }
 }

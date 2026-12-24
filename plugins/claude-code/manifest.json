@@ -2,7 +2,7 @@
   "$schema": "../manifest.schema.json",
   "id": "claude-code",
   "name": "ProjectMind for Anthropic Claude Code",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Universal local-first project intelligence, MCP server, skills, and settings hooks for Anthropic Claude Code.",
   "publisher": {
     "name": "Rootx202 (ProjectMind)",
@@ -65,6 +65,6 @@
   "removalInstructions": "Run `projectmind plugin uninstall claude-code` to cleanly remove integration while preserving project knowledge.",
   "integrity": {
     "algorithm": "sha256",
-    "hash": "d9dd933ff8b499d311eab0f471528af9b18a8439d34b176cc52bbe5f8a6752d8"
+    "hash": "122c2c259d7d385199263496d221adeab24b632c71653a2ab8cb5f8ea2fb49db"
   }
 }

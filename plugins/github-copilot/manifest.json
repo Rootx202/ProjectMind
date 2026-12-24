@@ -2,7 +2,7 @@
   "$schema": "../manifest.schema.json",
   "id": "github-copilot",
   "name": "ProjectMind for GitHub Copilot (VS Code & CLI/Harness)",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Persistent project intelligence, VS Code .vscode/mcp.json, portable .mcp.json, and custom instructions for Copilot.",
   "publisher": {
     "name": "Rootx202 (ProjectMind)",
@@ -61,6 +61,6 @@
   "removalInstructions": "Run `projectmind plugin uninstall github-copilot` to cleanly remove integration while preserving project knowledge.",
   "integrity": {
     "algorithm": "sha256",
-    "hash": "53795c956edf1cf6182bf312b7d64e7af4bcdda60b1dd3427441536ec44b375c"
+    "hash": "b60323377d4c306889f2cdb53075856d1148855575b2353d399732b67d4c5c04"
   }
 }

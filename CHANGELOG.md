@@ -3,6 +3,17 @@
 All notable changes to the **ProjectMind** platform are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-25
+
+### Fixed
+
+- Synchronized `skills/projectmind/SKILL.md` with adapter-installed skill content and made the canonical file the runtime source of truth.
+- Expanded the ProjectMind skill with complete initialization, retrieval, impact-analysis, sync, and ADR guidance plus client tool-name namespacing.
+- Updated the OpenCode adapter to native V2 `mcp.servers` configuration and `disabled` semantics, including disable/enable/uninstall and legacy V1 migration.
+- Removed duplicate OpenCode skill installation in `.agents/skills` and refreshed OpenCode documentation links and verification instructions.
+
+---
+
 ## [2.0.0] - 2026-11-14
 
 ### Native Plugin and npm release

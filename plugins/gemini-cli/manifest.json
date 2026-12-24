@@ -2,7 +2,7 @@
   "$schema": "../manifest.schema.json",
   "id": "gemini-cli",
   "name": "ProjectMind for Google Gemini CLI",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Universal project memory, MCP server, Strict JSON lifecycle hooks, and GEMINI.md instructions for Gemini CLI.",
   "publisher": {
     "name": "Rootx202 (ProjectMind)",
@@ -63,6 +63,6 @@
   "removalInstructions": "Run `projectmind plugin uninstall gemini-cli` to cleanly remove integration while preserving project knowledge.",
   "integrity": {
     "algorithm": "sha256",
-    "hash": "fd019f6331b55aa8eb8b6e6f90a108e4a9dfbe8253dec772e3b5f66f881cf557"
+    "hash": "f502d7da5d3519e384eec1a74ab14808cb7b3dca5daf7db69e2959a6d5861ba8"
   }
 }

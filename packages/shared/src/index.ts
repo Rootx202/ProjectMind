@@ -2,7 +2,7 @@ import * as path from 'path';
 import * as fs from 'fs';
 import * as crypto from 'crypto';
 
-export const PROJECTMIND_VERSION = '2.0.0';
+export const PROJECTMIND_VERSION = '2.0.1';
 export const MEMORY_SCHEMA_VERSION = 4;
 export const DEFAULT_DATA_DIR_NAME = '.projectmind';
 

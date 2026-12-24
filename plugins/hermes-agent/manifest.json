@@ -2,7 +2,7 @@
   "$schema": "../manifest.schema.json",
   "id": "hermes-agent",
   "name": "ProjectMind for Hermes Agent (Nous Research)",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Autonomous project intelligence, Native MCP client integration, HERMES.md instruction file, and self-improving memory loop.",
   "publisher": {
     "name": "Rootx202 (ProjectMind)",
@@ -63,6 +63,6 @@
   "removalInstructions": "Run `projectmind plugin uninstall hermes-agent` to cleanly remove integration while preserving project knowledge.",
   "integrity": {
     "algorithm": "sha256",
-    "hash": "d75c5a808d40c347aef69b8162a6d85caa2c00ee44788d0c9cc1f58242b743e5"
+    "hash": "6348f905e280f09523aa1c74e2761a51677ec5cea7fb0608dd9abe8c0fc8aeff"
   }
 }

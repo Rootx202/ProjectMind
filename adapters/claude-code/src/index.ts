@@ -71,7 +71,7 @@ export class ClaudeCodeAdapter implements AgentAdapter {
     filesCreatedOrUpdated.push('.claude/skills/projectmind/SKILL.md');
 
     writeJsonPretty(path.join(resolvedRoot, '.claude-plugin', 'plugin.json'), {
-      name: 'projectmind', version: '2.0.0',
+      name: 'projectmind', version: '2.0.1',
       mcpServers: { projectmind: { command: mcpCommand, args: mcpArgs } },
       description: 'ProjectMind universal project intelligence engine for Claude Code',
       skills: ['../.claude/skills/projectmind']

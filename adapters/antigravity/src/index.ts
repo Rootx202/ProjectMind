@@ -62,7 +62,7 @@ export class AntigravityAdapter implements AgentAdapter {
       $schema: 'https://antigravity.google/schemas/v1/plugin.json',
       name: 'projectmind',
       displayName: 'ProjectMind',
-      version: '2.0.0',
+      version: '2.0.1',
       description: 'Universal local-first project intelligence and persistent context engine for AI coding agents.',
       logo: 'assets/logo.svg',
       suggestedPrompts: ['Get the ProjectMind architecture overview for this repository'],

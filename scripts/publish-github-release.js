@@ -104,17 +104,13 @@ async function main() {
     console.log(`Found existing release for ${TAG} (id: ${release.id})`);
   } catch (err) {
     console.log(`Creating new release for ${TAG}...`);
-    const releaseBody = `## ProjectMind v2.0.0 — Native Plugin & Unified npm Package
+    const releaseBody = `## ProjectMind v${pkg.version} — Skill Sync & OpenCode V2 Compatibility
 
-ProjectMind v2.0.0 transitions to a native plugin and npm-first architecture for all supported AI coding agents.
-
-### Key Highlights
-- **Unified npm Package**: Published as \`@rootx202/projectmind\` with direct \`projectmind\` and \`projectmind-mcp\` executables.
-- **Single Stdio MCP Transport**: Connects via \`npx -y @rootx202/projectmind mcp\` across Claude Code, Antigravity, Gemini CLI, Cursor, and Copilot.
-- **Global Scope Support**: Install once globally with \`--scope global\` to automatically enable ProjectMind across all projects.
-- **100% Offline & Private**: Zero mandatory cloud accounts, zero paid APIs, local SQLite+FTS5 storage.
-- **Tree-sitter WASM AST Indexing**: Resilient multi-language symbol extraction and dependency graph.
-- **Standalone Dashboard**: Local-only loopback dashboard served on \`127.0.0.1\`.
+### Fixes
+- Synchronized the canonical ProjectMind skill bundle with the content installed by adapters.
+- Expanded skill guidance for initialization, retrieval, impact analysis, sync, and architectural decisions.
+- Updated OpenCode integration to native V2 \`mcp.servers\` configuration with \`disabled\` handling.
+- Updated OpenCode disable/enable/uninstall flows, documentation links, and skill installation path.
 
 ### Distribution Artifacts & Checksums
 All official release artifacts are listed in \`SHA256SUMS\` and \`release-manifest.json\`.

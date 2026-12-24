@@ -64,7 +64,7 @@ export function runInstallerTests(): { passed: number; failed: number; details: 
     assert.strictEqual(nativeMcp.command, 'npx');
     assert.deepStrictEqual(nativeMcp.args.slice(0, 3), ['-y', '@rootx202/projectmind', 'mcp']);
     const pluginManifest = JSON.parse(fs.readFileSync(path.join(projDir, '.agents', 'plugins', 'projectmind', 'plugin.json'), 'utf8'));
-    assert.strictEqual(pluginManifest.version, '2.0.0');
+    assert.strictEqual(pluginManifest.version, '2.0.1');
     assert.strictEqual(pluginManifest.mcpServers.projectmind.command, 'npx');
     assert.ok(fs.existsSync(path.join(projDir, '.agents', 'skills', 'projectmind', 'SKILL.md')));
     assert.ok(fs.existsSync(path.join(projDir, '.agents', 'plugins', 'projectmind', 'hooks.json')));
@@ -169,7 +169,7 @@ export function runInstallerTests(): { passed: number; failed: number; details: 
     const rootDir = path.resolve(__dirname, '../..');
     const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8'));
     assert.strictEqual(pkg.name, '@rootx202/projectmind');
-    assert.strictEqual(pkg.version, '2.0.0');
+    assert.strictEqual(pkg.version, '2.0.1');
     assert.strictEqual(pkg.bin.projectmind, './bin/projectmind.js');
     assert.strictEqual(pkg.bin['projectmind-mcp'], './bin/projectmind-mcp.js');
     for (const internal of ['apps', 'packages', 'adapters']) assert.ok(pkg.files.includes(internal));

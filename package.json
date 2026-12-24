@@ -1,7 +1,7 @@
 {
   "name": "@rootx202/projectmind",
-  "version": "2.0.0",
-  "description": "ProjectMind \u2014 Universal Local-First AI Project Intelligence and Persistent Context Engine",
+  "version": "2.0.1",
+  "description": "ProjectMind — Universal Local-First AI Project Intelligence and Persistent Context Engine",
   "private": false,
   "license": "MIT",
   "author": "Rootx202",

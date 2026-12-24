@@ -262,7 +262,7 @@ ProjectMind/
 
 See [CHANGELOG.md](CHANGELOG.md) for the full version history.
 
-**Latest: v2.0.0** — Unified `@rootx202/projectmind` npm package, native plugin support for all agents, single MCP entry point via `npx`, removal of shell installers in favor of npm-backed integration.
+**Latest: v2.0.1** — Canonical skill bundle sync, OpenCode V2 `mcp.servers` compatibility, and adapter fixes.
 
 ---
 

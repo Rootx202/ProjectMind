@@ -2,7 +2,7 @@
   "$schema": "../manifest.schema.json",
   "id": "codex",
   "name": "ProjectMind for OpenAI Codex (CLI / IDE / Desktop)",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Project intelligence, MCP stdio server integration, skills, and AGENTS.md instructions for OpenAI Codex.",
   "publisher": {
     "name": "Rootx202 (ProjectMind)",
@@ -61,6 +61,6 @@
   "removalInstructions": "Run `projectmind plugin uninstall codex` to cleanly remove integration while preserving project knowledge.",
   "integrity": {
     "algorithm": "sha256",
-    "hash": "806e7fe72de12b34584044af2523fd4ae17ebf8a2ee1e659f541e9db268acbce"
+    "hash": "25ced9b8dff887dcf9f9332d8bda2822a830c96402f2ceca5f3e23bfdd4987d3"
   }
 }

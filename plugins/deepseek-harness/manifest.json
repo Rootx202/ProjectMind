@@ -2,7 +2,7 @@
   "$schema": "../manifest.schema.json",
   "id": "deepseek-harness",
   "name": "ProjectMind for DeepSeek Harness (dsh / DeepSeek AI)",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Universal project memory, profile MCP server, profile plugin overlay, and DEEPSEEK.md instructions for DeepSeek Harness.",
   "publisher": {
     "name": "Rootx202 (ProjectMind)",
@@ -63,6 +63,6 @@
   "removalInstructions": "Run `projectmind plugin uninstall deepseek-harness` to cleanly remove integration while preserving project knowledge.",
   "integrity": {
     "algorithm": "sha256",
-    "hash": "5530fed48fd58993785e1db60c9ae60a0c7af23cf993345390145611a00e46da"
+    "hash": "f3216c21540c2b85da3d33ecf88d01fd11b51bfe68771a2b6a7d2605b49ecba1"
   }
 }

@@ -4,7 +4,7 @@ This document separates what is **implemented and covered by tests** from what i
 **experimental** and what is **planned**. It exists to prevent documentation from
 presenting a specification as a shipped guarantee.
 
-Last updated: 2026-11-14 · Engine version: 2.0.0
+Last updated: 2026-12-25 · Engine version: 2.0.1
 
 | Area | Status | Evidence / notes |
 |---|---|---|

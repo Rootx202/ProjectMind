@@ -25,4 +25,4 @@ projectmind plugin uninstall opencode
 ```
 
 ## Documentation
-- Official Docs: https://opencode.ai/docs/mcp, https://opencode.ai/docs/agents-md, https://github.com/anomalyco/opencode
+- Official Docs: https://opencode.ai/docs/mcp-servers, https://opencode.ai/docs/instructions, https://opencode.ai/docs/skills

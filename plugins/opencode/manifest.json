@@ -31,14 +31,14 @@
     "automaticInvocationMechanism": "mcp_instructions_and_skills",
     "reloadSupport": "hot_reload",
     "requiresRestartOnInstall": false,
-    "restartInstructions": "OpenCode hot-reloads opencode.json and AGENTS.md automatically; run `/mcp list` in OpenCode session to verify.",
+    "restartInstructions": "OpenCode hot-reloads opencode.json and AGENTS.md automatically; run `/mcps` in an OpenCode session or `opencode mcp list` to verify.",
     "officialDocsUrls": [
-      "https://opencode.ai/docs/mcp",
-      "https://opencode.ai/docs/agents-md",
-      "https://github.com/anomalyco/opencode"
+      "https://opencode.ai/docs/mcp-servers",
+      "https://opencode.ai/docs/instructions",
+      "https://opencode.ai/docs/skills"
     ],
     "documentedLimitations": [
-      "OpenCode requires local MCP servers to specify type: \"local\" with a command string array."
+      "OpenCode V2 configures local MCP servers under mcp.servers and disables them with disabled: true; legacy V1 mcp.<name> entries are still normalized."
     ]
   },
   "permissions": {
@@ -63,6 +63,6 @@
   "removalInstructions": "Run `projectmind plugin uninstall opencode` to cleanly remove integration while preserving project knowledge.",
   "integrity": {
     "algorithm": "sha256",
-    "hash": "6c7a4e9ba096c66714b9c95d0ce83dd8b0c3e306bd429b61c274957d8da18c98"
+    "hash": "767658cbe55617c36046b3df15b8b29d3addce739714dfdb264d62db4d625787"
   }
 }

@@ -192,9 +192,14 @@ export class SetupManager {
       case 'opencode': {
         const p = path.join(resolvedRoot, 'opencode.json');
         if (fs.existsSync(p)) {
-          backupFileBeforeModify(resolvedRoot, p);
           const c = readJsonSafe(p);
-          if (c.mcp?.projectmind) {
+          if (c.mcp?.servers?.projectmind) {
+            backupFileBeforeModify(resolvedRoot, p);
+            c.mcp.servers.projectmind.disabled = true;
+            writeJsonPretty(p, c);
+            modified.push('opencode.json');
+          } else if (c.mcp?.projectmind) {
+            backupFileBeforeModify(resolvedRoot, p);
             c.mcp.projectmind.enabled = false;
             writeJsonPretty(p, c);
             modified.push('opencode.json');
@@ -338,7 +343,11 @@ export class SetupManager {
         const p = path.join(resolvedRoot, 'opencode.json');
         if (fs.existsSync(p)) {
           const c = readJsonSafe(p);
-          if (c.mcp?.projectmind) {
+          if (c.mcp?.servers?.projectmind) {
+            delete c.mcp.servers.projectmind.disabled;
+            writeJsonPretty(p, c);
+            modified.push('opencode.json');
+          } else if (c.mcp?.projectmind) {
             c.mcp.projectmind.enabled = true;
             writeJsonPretty(p, c);
             modified.push('opencode.json');

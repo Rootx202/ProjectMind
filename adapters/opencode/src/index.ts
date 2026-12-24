@@ -14,9 +14,9 @@ export class OpenCodeAdapter implements AgentAdapter {
     nativePlugin: false, mcpServer: true, agentSkills: true, lifecycleHooks: true, instructionFile: true,
     automaticInvocationMechanism: 'mcp_instructions_and_skills',
     requiresRestartOnInstall: false,
-    restartInstructions: 'OpenCode hot-reloads opencode.json and AGENTS.md automatically; run `/mcp list` in OpenCode session to verify.',
-    officialDocsUrls: ['https://opencode.ai/docs/mcp', 'https://opencode.ai/docs/agents-md', 'https://github.com/anomalyco/opencode'],
-    documentedLimitations: ['OpenCode requires local MCP servers to specify type: "local" with a command string array.']
+    restartInstructions: 'OpenCode hot-reloads opencode.json and AGENTS.md automatically; run `/mcps` in an OpenCode session or `opencode mcp list` to verify.',
+    officialDocsUrls: ['https://opencode.ai/docs/mcp-servers', 'https://opencode.ai/docs/instructions', 'https://opencode.ai/docs/skills'],
+    documentedLimitations: ['OpenCode V2 configures local MCP servers under mcp.servers and disables them with disabled: true; legacy V1 mcp.<name> entries are still normalized.']
   };
 
   public detectEnvironment(projectRoot: string, homeDir = process.env.HOME || ''): { detected: boolean; reason: string } {
@@ -54,10 +54,14 @@ export class OpenCodeAdapter implements AgentAdapter {
       opencodeJson.$schema = 'https://opencode.ai/config.json';
     }
     opencodeJson.mcp = opencodeJson.mcp || {};
-    opencodeJson.mcp.projectmind = {
+    if (opencodeJson.mcp.projectmind) delete opencodeJson.mcp.projectmind;
+    opencodeJson.mcp.servers = opencodeJson.mcp.servers || {};
+    const existingServer = opencodeJson.mcp.servers.projectmind;
+    opencodeJson.mcp.servers.projectmind = {
+      ...(existingServer && typeof existingServer === 'object' ? existingServer : {}),
       type: 'local',
       command: [mcpCommand, ...mcpArgs],
-      enabled: true
+      disabled: false
     };
     writeJsonPretty(configPath, opencodeJson);
     filesCreatedOrUpdated.push('opencode.json');
@@ -72,11 +76,6 @@ export class OpenCodeAdapter implements AgentAdapter {
     fs.mkdirSync(path.dirname(opencodeSkillPath), { recursive: true });
     fs.writeFileSync(opencodeSkillPath, getSkillContent(), 'utf8');
     filesCreatedOrUpdated.push('.opencode/skills/projectmind/SKILL.md');
-
-    const agentsSkillPath = path.join(resolvedRoot, '.agents', 'skills', 'projectmind', 'SKILL.md');
-    fs.mkdirSync(path.dirname(agentsSkillPath), { recursive: true });
-    fs.writeFileSync(agentsSkillPath, getSkillContent(), 'utf8');
-    filesCreatedOrUpdated.push('.agents/skills/projectmind/SKILL.md');
 
     const verification = this.verify(resolvedRoot);
     return {
@@ -94,12 +93,13 @@ export class OpenCodeAdapter implements AgentAdapter {
   public verify(projectRoot: string): AdapterVerifyResult {
     const resolvedRoot = path.resolve(projectRoot);
     const opencodeJson = readJsonSafe(path.join(resolvedRoot, 'opencode.json'));
-    const pmMcp = opencodeJson?.mcp?.projectmind;
+    const pmMcp = opencodeJson?.mcp?.servers?.projectmind || opencodeJson?.mcp?.projectmind;
     const hasMcp = Boolean(
       pmMcp &&
       pmMcp.type === 'local' &&
       Array.isArray(pmMcp.command) &&
       pmMcp.command.length > 0 &&
+      pmMcp.disabled !== true &&
       pmMcp.enabled !== false
     );
 
@@ -123,9 +123,20 @@ export class OpenCodeAdapter implements AgentAdapter {
 
     if (fs.existsSync(configPath)) {
       const opencodeJson = readJsonSafe(configPath);
+      let changed = false;
+      if (opencodeJson?.mcp?.servers?.projectmind) {
+        delete opencodeJson.mcp.servers.projectmind;
+        changed = true;
+        if (Object.keys(opencodeJson.mcp.servers).length === 0) {
+          delete opencodeJson.mcp.servers;
+        }
+      }
       if (opencodeJson?.mcp?.projectmind) {
         delete opencodeJson.mcp.projectmind;
-        if (Object.keys(opencodeJson.mcp).length === 0) {
+        changed = true;
+      }
+      if (changed) {
+        if (opencodeJson.mcp && Object.keys(opencodeJson.mcp).length === 0) {
           delete opencodeJson.mcp;
         }
         const remainingKeys = Object.keys(opencodeJson).filter((k) => k !== '$schema');

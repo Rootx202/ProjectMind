@@ -161,21 +161,40 @@ This repository uses **ProjectMind** for persistent project memory and selective
 4. Skip ProjectMind calls for general questions unrelated to this codebase.
 ${MARKDOWN_MARKER_END}`;
 
-export const CONCISE_SKILL_CONTENT = `---
+const FALLBACK_SKILL_CONTENT = `---
 name: projectmind
 description: >-
-  Automatically retrieves persistent project architecture, module context, and dependency impact
-  via ProjectMind MCP tools, and synchronizes project memory after code edits. Use whenever
-  working on a software repository, planning a new project from a prompt, modifying modules,
-  debugging, or making architectural decisions.
+  Retrieves persistent project architecture, module context, and dependency impact
+  through ProjectMind MCP tools, and synchronizes project memory after code edits.
+  Use for tasks involving this repository's architecture, modules, APIs, database
+  models, planning, debugging, or code changes. Skip for general questions unrelated
+  to the repository.
 ---
 # ProjectMind — Automatic Project Intelligence Skill
 
-1. **When to Use**: Use ProjectMind for any task involving this repository's architecture, modules, APIs, database models, or code edits. Skip for unrelated general questions.
-2. **Initialization**: If \`get_project_status\` reports \`initialized: false\`, call \`initialize_project\` (\`mode: "existing"\` for existing codebases, or \`mode: "prompt"\` with \`promptText\` for new projects from specifications).
-3. **Selective Retrieval**: Call \`get_relevant_context\` with \`taskDescription\` and optional \`targetFiles\`/\`targetModules\`. Never read every file in the repository manually.
-4. **Impact & Sync**: Use \`analyze_change_impact\` for cross-module changes, and always call \`sync_changed_files\` after modifying files.
+Prefer ProjectMind's MCP tools over scanning the whole repository or guessing from stale memory.
+Clients may namespace tool names (for example \`projectmind_get_relevant_context\`,
+\`mcp__projectmind__get_relevant_context\`, or \`tools.projectmind.get_relevant_context\`).
+
+## Workflow
+
+1. **Check state**: Call \`get_project_status\` (or \`get_project_overview\`) to check whether memory exists and is fresh.
+2. **Initialize when needed**: If \`initialized\` is false, call \`initialize_project\`:
+   - existing codebase: \`mode: "existing"\`
+   - new project from a specification: \`mode: "prompt"\` with \`promptText\`
+3. **Retrieve before planning or coding**: Call \`get_relevant_context\` with a concrete \`taskDescription\` and optional \`targetFiles\` or \`targetModules\`. Use \`search_project_knowledge\` for targeted lookups and \`get_module_context\` for a specific module. If the context reports staleness, call \`sync_changed_files\` before editing.
+4. **Check impact before shared edits**: Call \`analyze_change_impact\` with \`targets\` when changing shared modules, schemas, or APIs. Use \`find_dependencies\` or \`find_dependents\` when you need the surrounding graph.
+5. **Sync after edits**: Call \`sync_changed_files\` after adding, modifying, renaming, or deleting files. Call \`record_architectural_decision\` when you establish a lasting architectural choice.
+6. **Skip unrelated work**: For general questions unrelated to this repository, do not call ProjectMind tools.
+
+Treat verified memory as evidence and planned or unverified records as intent, not proof that code exists.
 `;
+
+// The bundled SKILL.md is the source of truth; the inline copy is a packaging fallback.
+const CANONICAL_SKILL_PATH = path.resolve(__dirname, '..', '..', '..', 'skills', 'projectmind', 'SKILL.md');
+export const CONCISE_SKILL_CONTENT = fs.existsSync(CANONICAL_SKILL_PATH)
+  ? fs.readFileSync(CANONICAL_SKILL_PATH, 'utf8')
+  : FALLBACK_SKILL_CONTENT;
 
 export function backupFileBeforeModify(projectRoot: string, targetFilePath: string, customBackupDir?: string): string | null {
   if (!fs.existsSync(targetFilePath)) return null;
